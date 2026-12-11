@@ -1,0 +1,96 @@
+{
+  "fetchedAt": "2026-12-11T18:18:17.913Z",
+  "products": {
+    "deducia-ai": {
+      "id": "9MVZZMK8XM7M",
+      "slug": "deducia-ai",
+      "detailUrl": "https://apps.microsoft.com/detail/9mvzzmk8xm7m",
+      "apiOk": false,
+      "edgeOk": false,
+      "title": "Deducia AI",
+      "description": "Deducia AI is a fast, private native Windows desktop AI studio. Run open-weights local LLMs completely offline on your PC with Vulkan and CPU acceleration, or connect your own API keys (BYOK) for OpenAI, Google Gemini, Anthropic Claude, Groq, and OpenRouter—all in one minimalist interface with zero telemetry.",
+      "publisher": "Deducia, Inc.",
+      "category": null,
+      "discoveredImageCount": 0,
+      "downloaded": {
+        "icon": "/products/deducia-ai/icon.png",
+        "heroes": [
+          "/products/deducia-ai/hero-1.png",
+          "/products/deducia-ai/hero-2.png"
+        ]
+      },
+      "assets": {
+        "icon": "/products/deducia-ai/icon.png",
+        "heroes": [
+          "/products/deducia-ai/hero-1.png",
+          "/products/deducia-ai/hero-2.png",
+          "/products/deducia-ai/hero-3.png"
+        ]
+      },
+      "displayCatalogOk": true
+    },
+    "ded-studio": {
+      "id": "9P8V09H9G2SJ",
+      "slug": "ded-studio",
+      "detailUrl": "https://apps.microsoft.com/detail/9p8v09h9g2sj",
+      "apiOk": false,
+      "edgeOk": false,
+      "title": "DED Studio",
+      "description": "DED Studio by Deducia, Inc. is a free, local-first screen recorder and motion video editor built natively for Windows 10 and Windows 11.\n\nTurn raw screen recordings into polished product demos, tutorials, walkthroughs, and launch videos without manual keyframing:\n\n- Automatic Smooth Zoom: Camera pans and spring-interpolated zooms smoothly follow your clicks and focus areas.\n- Silky Cursor Animation: Eliminates jittery mouse movement with physics-smoothed cursor paths, adjustable cursor scaling, and click highlight ripples.\n- Dynamic Webcam Bubble: Add a rounded webcam overlay that automatically resizes so your screen content always stays visible.\n- Studio Backgrounds & Framing: Customize wallpapers, padding, corner radius, drop shadows, motion blur, and aspect ratios (16:9, 9:16, 1:1, 4:3).\n- Non-Destructive Timeline & .deducia Projects: Trim clips, fine-tune zoom keyframes, record system audio and microphone tracks, and save portable .deducia project files you can reopen anytime.\n- Watermark-Free 4K 60fps Export: Export crisp MP4 videos or GIFs up to 4K resolution at 60 FPS with zero watermarks, zero forced sign-ins, and 100% local privacy.",
+      "publisher": "Deducia, Inc.",
+      "category": null,
+      "discoveredImageCount": 0,
+      "downloaded": {
+        "icon": "/products/ded-studio/icon.png",
+        "heroes": [
+          "/products/ded-studio/hero-1.png",
+          "/products/ded-studio/hero-2.png",
+          "/products/ded-studio/hero-3.png"
+        ]
+      },
+      "github": {
+        "websiteReachable": true,
+        "version": "v1.0.0",
+        "downloadUrl": "https://github.com/kabirnile/ded-studio/releases/tag/v1.0.0",
+        "assets": [
+          {
+            "name": "DED-Studio-Setup-1.0.0-x64.exe",
+            "size": 233712963,
+            "url": "https://github.com/kabirnile/ded-studio/releases/download/v1.0.0/DED-Studio-Setup-1.0.0-x64.exe"
+          },
+          {
+            "name": "SHA256SUMS.txt",
+            "size": 290,
+            "url": "https://github.com/kabirnile/ded-studio/releases/download/v1.0.0/SHA256SUMS.txt"
+          }
+        ],
+        "sha256Preview": "edc0a090f7fad297f43d4b4cfb6b6e40f966fee5e9f689e9a40a21197faa4ec5 *DED-Studio-Setup-1.0.0-x64.exe\r\n5e4ead7d2928b05268c7826a61993edb191cc7d0b77b954eb6ff3d5788c99d04 *DED-Studio-1.0.0-x64.msix\r\na7cecb258683a35c4481fb25bbbaac3050b79bf2f9d951fa7d9c87d2047f8b63 *DED-Studio-1.0.0-x64.msixupload"
+      },
+      "assets": {
+        "icon": "/products/ded-studio/icon.png",
+        "heroes": [
+          "/products/ded-studio/hero-1.png",
+          "/products/ded-studio/hero-2.png",
+          "/products/ded-studio/hero-3.png"
+        ]
+      },
+      "displayCatalogOk": true
+    },
+    "agent-ded": {
+      "id": "27103DeduciaInc.AgentDED",
+      "slug": "agent-ded",
+      "detailUrl": "https://deducia.com/products/agent-ded",
+      "title": "Agent DED",
+      "publisher": "Deducia, Inc.",
+      "category": "Developer tools",
+      "assets": {
+        "icon": "/products/agent-ded/icon.png",
+        "heroes": [
+          "/products/agent-ded/hero-1.png",
+          "/products/agent-ded/hero-2.png",
+          "/products/agent-ded/hero-3.png"
+        ]
+      }
+    }
+  }
+}

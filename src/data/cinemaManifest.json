@@ -1,0 +1,70 @@
+{
+  "report": [
+    {
+      "source": "lovable",
+      "url": "https://lovable.dev/home",
+      "ok": true,
+      "status": 200,
+      "foundVideos": 1
+    },
+    {
+      "source": "seedance",
+      "url": "https://seed.bytedance.com/en/seedance2_5",
+      "ok": true,
+      "status": 200,
+      "foundVideos": 0
+    },
+    {
+      "source": "higgsfield",
+      "url": "https://higgsfield.ai/seedance/2.5",
+      "ok": true,
+      "status": 200,
+      "foundVideos": 14
+    }
+  ],
+  "totalDiscovered": 15,
+  "localizedClips": [
+    {
+      "id": "cinema-1",
+      "source": "lovable",
+      "src": "/media/cinema/cinema-1.mp4",
+      "poster": "/media/cinema/poster-1.webp",
+      "bytes": 637247
+    },
+    {
+      "id": "cinema-2",
+      "source": "higgsfield",
+      "src": "/media/cinema/cinema-2.mp4",
+      "poster": "/media/cinema/poster-2.webp",
+      "bytes": 3453895
+    },
+    {
+      "id": "cinema-3",
+      "source": "higgsfield",
+      "src": "/media/cinema/cinema-3.mp4",
+      "poster": "/media/cinema/poster-3.webp",
+      "bytes": 12107402
+    },
+    {
+      "id": "cinema-4",
+      "source": "higgsfield",
+      "src": "/media/cinema/cinema-4.mp4",
+      "poster": "/media/cinema/poster-4.webp",
+      "bytes": 20482461
+    },
+    {
+      "id": "cinema-5",
+      "source": "higgsfield",
+      "src": "/media/cinema/cinema-5.mp4",
+      "poster": "/media/cinema/poster-5.webp",
+      "bytes": 1517168
+    },
+    {
+      "id": "cinema-6",
+      "source": "higgsfield",
+      "src": "/media/cinema/cinema-6.mp4",
+      "poster": "/media/cinema/poster-6.webp",
+      "bytes": 1412745
+    }
+  ]
+}

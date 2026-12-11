@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <linearGradient id="cobaltMain" x1="80" y1="90" x2="430" y2="390" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0452F0"/>
+      <stop offset="100%" stop-color="#0342CC"/>
+    </linearGradient>
+    <linearGradient id="cobaltFold" x1="160" y1="270" x2="360" y2="440" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#76A8FF"/>
+      <stop offset="100%" stop-color="#5B93FB"/>
+    </linearGradient>
+  </defs>
+  <!-- Left Wing -->
+  <path d="M244 268C244 212 222 156 178 134C128 109 64 134 58 192C52 248 106 274 166 266C188 263 206 276 206 298C206 334 150 356 146 394C142 426 170 446 202 440C234 434 244 396 244 344V268Z" fill="url(#cobaltMain)"/>
+  <path d="M206 294C202 326 150 352 146 394C142 426 170 446 202 440C226 435 239 412 243 376C236 336 220 310 206 294Z" fill="url(#cobaltFold)"/>
+  <!-- Right Wing (slightly taller heroic sweep) -->
+  <path d="M266 264C266 196 300 120 362 94C414 72 464 112 458 174C452 238 394 268 342 262C318 259 304 274 304 296C304 334 362 356 366 396C370 428 342 446 310 440C278 434 266 396 266 344V264Z" fill="url(#cobaltMain)"/>
+  <path d="M304 294C308 326 362 354 366 396C370 428 342 446 310 440C284 435 271 410 267 374C274 334 290 310 304 294Z" fill="url(#cobaltFold)"/>
+</svg>
