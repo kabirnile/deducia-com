@@ -3,7 +3,6 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { COMPANY_INFO } from "@/config/products";
-import { CobaltWaveField } from "@/components/visuals/CobaltWaveField";
 import { GlassButton } from "@/components/ui/GlassButton";
 import { CheckIcon, LockIcon } from "@/components/icons/DeduciaIcons";
 
@@ -19,32 +18,30 @@ export function SignInClient() {
   };
 
   return (
-    <div className="relative flex min-h-[calc(100vh-68px)] items-center justify-center overflow-hidden bg-[#000000] px-4 py-16">
-      <CobaltWaveField variant="hero" className="absolute inset-0 h-full w-full opacity-80" />
-
-      <div className="relative z-10 w-full max-w-md glass-surface-strong rounded-[32px] p-7 sm:p-9">
-        <div className="flex items-center gap-3">
+    <div className="flex min-h-[calc(100vh-48px)] items-center justify-center bg-[#F5F5F7] px-4 py-14">
+      <div className="w-full max-w-md surface-white rounded-[24px] p-7 sm:p-8 shadow-[0_14px_40px_rgba(0,0,0,0.06)]">
+        <div className="flex items-center gap-2.5">
           <img
             src="/brand/deducia-logo.png"
             alt="Deducia Inc."
-            className="h-10 w-10 rounded-xl border border-white/15 bg-black p-1.5 object-contain"
+            className="h-8 w-8 rounded-lg border border-black/[0.08] bg-[#F5F5F7] p-1 object-contain"
           />
           <div>
-            <div className="font-display text-lg font-semibold text-white">Deducia Account</div>
-            <div className="text-xs text-zinc-400">Builder Cloud &amp; Enterprise Portal</div>
+            <div className="font-display text-[17px] font-semibold text-[#1D1D1F]">Deducia Account</div>
+            <div className="text-[12px] text-[#6E6E73]">Builder Cloud &amp; Enterprise Portal</div>
           </div>
         </div>
 
-        <p className="mt-5 text-xs sm:text-sm leading-relaxed text-zinc-300">
-          Desktop Windows apps (<Link href="/products/deducia-ai" className="text-blue-300 hover:underline">Deducia AI</Link> &amp; <Link href="/products/ded-studio" className="text-blue-300 hover:underline">DED Studio</Link>) work 100% free with zero sign-in. Sign in or request workspace access for Deducia Autonomous Builder below.
+        <p className="mt-4 text-[13px] leading-relaxed text-[#6E6E73]">
+          Desktop Windows apps (<Link href="/products/deducia-ai" className="text-[#0071E3] hover:underline">Deducia AI</Link> &amp; <Link href="/products/ded-studio" className="text-[#0071E3] hover:underline">DED Studio</Link>) work 100% free with zero sign-in. Sign in or request workspace access for Deducia Autonomous Builder below.
         </p>
 
-        <div className="mt-5 grid grid-cols-2 gap-1.5 rounded-full border border-white/12 bg-black/50 p-1">
+        <div className="mt-5 grid grid-cols-2 gap-1 rounded-full border border-black/[0.08] bg-[#F5F5F7] p-1">
           <button
             type="button"
             onClick={() => setMode("builder")}
-            className={`rounded-full py-1.5 text-xs font-medium transition-colors ${
-              mode === "builder" ? "bg-blue-600 text-white" : "text-zinc-400"
+            className={`rounded-full py-1.5 text-[12px] font-medium transition-colors cursor-pointer ${
+              mode === "builder" ? "bg-[#18181B] text-white" : "text-[#6E6E73]"
             }`}
           >
             Builder Access
@@ -52,8 +49,8 @@ export function SignInClient() {
           <button
             type="button"
             onClick={() => setMode("enterprise")}
-            className={`rounded-full py-1.5 text-xs font-medium transition-colors ${
-              mode === "enterprise" ? "bg-blue-600 text-white" : "text-zinc-400"
+            className={`rounded-full py-1.5 text-[12px] font-medium transition-colors cursor-pointer ${
+              mode === "enterprise" ? "bg-[#18181B] text-white" : "text-[#6E6E73]"
             }`}
           >
             Enterprise SSO
@@ -61,8 +58,8 @@ export function SignInClient() {
         </div>
 
         {!requested ? (
-          <form onSubmit={handleSubmit} className="mt-6 space-y-4">
-            <label className="block text-xs text-zinc-400">
+          <form onSubmit={handleSubmit} className="mt-5 space-y-4">
+            <label className="block text-[12px] text-[#6E6E73]">
               Work or Developer Email
               <input
                 type="email"
@@ -70,7 +67,7 @@ export function SignInClient() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="you@company.com"
-                className="mt-1.5 w-full rounded-xl border border-white/15 bg-black/70 px-3.5 py-2.5 text-sm text-white placeholder:text-zinc-500 focus:border-blue-400 focus:outline-none"
+                className="mt-1.5 w-full rounded-xl border border-black/[0.1] bg-[#F5F5F7] px-3.5 py-2.5 text-[13.5px] text-[#1D1D1F] placeholder:text-[#86868B] focus:border-[#0071E3] focus:bg-white focus:outline-none"
               />
             </label>
             <GlassButton type="submit" variant="cobalt" size="lg" className="w-full">
@@ -81,14 +78,14 @@ export function SignInClient() {
             </GlassButton>
           </form>
         ) : (
-          <div className="mt-6 rounded-2xl border border-blue-400/35 bg-blue-950/30 p-5 text-sm text-zinc-200 space-y-2">
-            <div className="flex items-center gap-2 font-semibold text-blue-200">
-              <CheckIcon className="h-4 w-4 text-blue-400" />
+          <div className="mt-5 rounded-2xl border border-[#0071E3]/25 bg-[#F5F5F7] p-5 text-[13px] text-[#1D1D1F] space-y-2">
+            <div className="flex items-center gap-2 font-semibold text-[#0071E3]">
+              <CheckIcon className="h-4 w-4" />
               <span>Workspace Provisioning Logged</span>
             </div>
-            <p className="text-xs leading-relaxed text-zinc-300">
-              Access confirmation queued for <strong className="text-white">{email}</strong>. Need immediate enterprise onboarding? Email{" "}
-              <a href={`mailto:${COMPANY_INFO.email}`} className="text-blue-300 hover:underline">
+            <p className="text-[12.5px] leading-relaxed text-[#6E6E73]">
+              Access confirmation queued for <strong className="text-[#1D1D1F]">{email}</strong>. Need immediate enterprise onboarding? Email{" "}
+              <a href={`mailto:${COMPANY_INFO.email}`} className="text-[#0071E3] hover:underline">
                 {COMPANY_INFO.email}
               </a>
               .

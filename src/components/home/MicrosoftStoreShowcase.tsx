@@ -7,7 +7,6 @@ import { useLanguage } from "@/i18n/LanguageProvider";
 import { AppleBlurReveal, AppleStaggerGroup, AppleStaggerItem } from "@/components/motion/AppleBlurReveal";
 import { GlassButton } from "@/components/ui/GlassButton";
 import {
-  ArrowRightIcon,
   ArrowUpRightIcon,
   ShieldIcon,
   WindowsStoreIcon,
@@ -17,115 +16,91 @@ export function MicrosoftStoreShowcase() {
   const { t } = useLanguage();
 
   return (
-    <section className="relative bg-[#000000] py-20 sm:py-28">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <AppleBlurReveal className="max-w-3xl">
-          <div className="text-xs font-semibold uppercase tracking-[0.2em] text-blue-400">
+    <section className="bg-[#F5F5F7] py-16 md:py-24">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6">
+        <AppleBlurReveal className="max-w-2xl">
+          <div className="text-[12px] font-semibold uppercase tracking-wider text-[#86868B]">
             {t.storeShowcase.eyebrow}
           </div>
-          <h2 className="mt-2 font-display text-3xl sm:text-5xl font-semibold tracking-tight text-white">
+          <h2 className="mt-1.5 font-display text-3xl sm:text-4xl font-semibold tracking-[-0.035em] text-[#1D1D1F] leading-[1.08]">
             {t.storeShowcase.heading}
           </h2>
-          <p className="mt-4 text-sm sm:text-base leading-relaxed text-zinc-400">
+          <p className="mt-3 text-[15px] leading-relaxed text-[#6E6E73]">
             {t.storeShowcase.subheading}
           </p>
         </AppleBlurReveal>
 
-        <AppleStaggerGroup className="mt-12 grid grid-cols-1 gap-7 lg:grid-cols-3">
+        <AppleStaggerGroup className="mt-10 grid grid-cols-1 gap-5 lg:grid-cols-3">
           {STORE_PRODUCTS.map((product) => {
             const isExternalStore = product.storeUrl.startsWith("http");
             return (
               <AppleStaggerItem key={product.slug}>
-                <article className="group relative flex h-full flex-col justify-between overflow-hidden rounded-[28px] border border-white/12 bg-gradient-to-b from-white/[0.05] to-black/95 p-6 transition-all duration-300 hover:border-blue-400/50 hover:shadow-[0_24px_80px_rgba(20,71,230,0.18)]">
+                <article className="group flex h-full flex-col justify-between rounded-[20px] bg-[#FFFFFF] border border-black/[0.06] p-5 md:p-6 transition-all duration-300 hover:border-black/[0.14] hover:shadow-[0_12px_36px_rgba(0,0,0,0.06)]">
                   <div>
                     {/* App Header */}
-                    <div className="flex items-start justify-between gap-3">
-                      <div className="flex items-center gap-3.5">
-                        <div className="h-14 w-14 shrink-0 overflow-hidden rounded-2xl border border-white/15 bg-black p-1 shadow-[0_0_24px_rgba(37,99,235,0.22)]">
-                          <img
-                            src={product.icon}
-                            alt={`${product.name} icon`}
-                            className="h-full w-full rounded-xl object-cover"
-                          />
-                        </div>
-                        <div>
-                          <h3 className="font-display text-xl font-semibold text-white">
-                            {product.name}
-                          </h3>
-                          <p className="text-xs text-blue-300">{product.tagline}</p>
-                        </div>
+                    <div className="flex items-center gap-3">
+                      <img
+                        src={product.icon}
+                        alt={`${product.name} icon`}
+                        className="h-11 w-11 shrink-0 rounded-xl border border-black/[0.08] object-cover bg-[#F5F5F7]"
+                      />
+                      <div className="min-w-0">
+                        <h3 className="font-display text-lg font-semibold text-[#1D1D1F] truncate">
+                          {product.name}
+                        </h3>
+                        <p className="text-[12px] text-[#6E6E73] truncate">{product.tagline}</p>
                       </div>
                     </div>
 
                     {/* Store ID Badge */}
-                    <div className="mt-4 inline-flex items-center gap-2 rounded-full border border-blue-400/30 bg-blue-600/15 px-3 py-1 font-mono-code text-[11px] text-blue-200">
-                      <WindowsStoreIcon className="h-3 w-3" />
+                    <div className="mt-3.5 inline-flex items-center gap-1.5 rounded-full bg-[#F5F5F7] px-2.5 py-1 font-mono-code text-[11px] text-[#6E6E73]">
+                      <WindowsStoreIcon className="h-3 w-3 text-[#0071E3]" />
                       <span>{product.storeBadge}</span>
+                    </div>
+
+                    <p className="mt-3.5 text-[13.5px] leading-relaxed text-[#6E6E73]">
+                      {product.shortDesc}
+                    </p>
+
+                    {/* Apple Slim Pills */}
+                    <div className="mt-4 flex flex-wrap gap-2">
+                      <GlassButton href={product.route} variant="cobalt" size="sm">
+                        <span>{t.storeShowcase.exploreApp}</span>
+                      </GlassButton>
+
+                      {isExternalStore ? (
+                        <GlassButton href={product.storeUrl} external variant="outline" size="sm">
+                          <WindowsStoreIcon className="h-3 w-3" />
+                          <span>Microsoft Store</span>
+                          <ArrowUpRightIcon className="h-3 w-3" />
+                        </GlassButton>
+                      ) : (
+                        <GlassButton href={product.route} variant="outline" size="sm">
+                          <span>MSIX Track</span>
+                        </GlassButton>
+                      )}
                     </div>
 
                     {/* Official Product Screenshot */}
                     <Link
                       href={product.route}
-                      className="mt-5 block overflow-hidden rounded-2xl border border-white/12 bg-black aspect-[16/10]"
+                      className="mt-5 block overflow-hidden rounded-xl border border-black/[0.06] bg-[#F5F5F7] aspect-[16/10]"
                     >
                       <img
                         src={product.screenshots[0]}
                         alt={`${product.name} official interface preview`}
-                        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                       />
                     </Link>
-
-                    <p className="mt-5 text-sm leading-relaxed text-zinc-300">
-                      {product.shortDesc}
-                    </p>
-
-                    {/* Specs Pills */}
-                    <div className="mt-4 flex flex-wrap gap-1.5">
-                      {product.runtimeStack.slice(0, 4).map((tech) => (
-                        <span
-                          key={tech}
-                          className="rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-1 text-[11px] text-zinc-300"
-                        >
-                          {tech}
-                        </span>
-                      ))}
-                    </div>
                   </div>
 
-                  {/* Actions */}
-                  <div className="mt-7 flex flex-col gap-2.5 border-t border-white/10 pt-5">
-                    <div className="flex flex-wrap gap-2.5">
-                      {isExternalStore ? (
-                        <GlassButton
-                          href={product.storeUrl}
-                          external
-                          variant="cobalt"
-                          size="sm"
-                          className="flex-1"
-                        >
-                          <WindowsStoreIcon className="h-3.5 w-3.5" />
-                          <span>{t.storeShowcase.getOnStore}</span>
-                          <ArrowUpRightIcon className="h-3.5 w-3.5" />
-                        </GlassButton>
-                      ) : (
-                        <GlassButton href={product.route} variant="cobalt" size="sm" className="flex-1">
-                          <span>MSIX Release Track</span>
-                          <ArrowRightIcon className="h-3.5 w-3.5" />
-                        </GlassButton>
-                      )}
-
-                      <GlassButton href={product.route} variant="frosted" size="sm">
-                        <span>{t.storeShowcase.exploreApp}</span>
-                        <ArrowRightIcon className="h-3.5 w-3.5" />
-                      </GlassButton>
-                    </div>
-
+                  <div className="mt-4 pt-3 border-t border-black/[0.06]">
                     <Link
                       href={product.privacyAnchor}
-                      className="inline-flex items-center gap-1.5 text-[11px] text-zinc-400 hover:text-blue-300"
+                      className="inline-flex items-center gap-1.5 text-[11.5px] text-[#86868B] hover:text-[#0071E3]"
                     >
-                      <ShieldIcon className="h-3.5 w-3.5 text-blue-400" />
-                      <span>Microsoft Store Privacy Disclosure ({product.privacyAnchor})</span>
+                      <ShieldIcon className="h-3.5 w-3.5 text-[#0071E3]" />
+                      <span>Privacy disclosure ({product.privacyAnchor})</span>
                     </Link>
                   </div>
                 </article>

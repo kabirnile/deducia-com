@@ -5,13 +5,6 @@ import { LanguageProvider } from "@/i18n/LanguageProvider";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 
-const sora = localFont({
-  src: "./fonts/sora.woff2",
-  weight: "100 800",
-  variable: "--font-sora",
-  display: "swap",
-});
-
 const dmSans = localFont({
   src: "./fonts/dm-sans.woff2",
   weight: "100 900",
@@ -75,13 +68,13 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${sora.variable} ${dmSans.variable} ${jetbrainsMono.variable} ${instrumentSerif.variable} dark`}
+      className={`${dmSans.variable} ${jetbrainsMono.variable} ${instrumentSerif.variable}`}
     >
-      <body className="bg-[#000000] text-[#F5F5F7] antialiased selection:bg-blue-600/40 selection:text-white">
+      <body className="bg-[#FFFFFF] text-[#1D1D1F] antialiased selection:bg-[#0071E3]/15 selection:text-[#1D1D1F]">
         <LanguageProvider>
-          <div className="relative flex min-h-screen flex-col overflow-x-clip bg-[#000000]">
+          <div className="relative flex min-h-screen flex-col overflow-x-clip bg-[#FFFFFF]">
             <SiteHeader />
-            <main className="flex-1">{children}</main>
+            <main className="flex-1 bg-[#FFFFFF]">{children}</main>
             <SiteFooter />
           </div>
         </LanguageProvider>

@@ -32,7 +32,7 @@ const MOSAIC_CARDS = [
     href: "/products/ded-studio",
     previewImg: "/products/ded-studio/hero-1.png",
     icon: VideoIcon,
-    offsetClass: "lg:mt-10",
+    offsetClass: "lg:mt-8",
   },
   {
     promptPill: "Orchestrate a full-stack repo locally",
@@ -41,7 +41,7 @@ const MOSAIC_CARDS = [
     href: "/products/agent-ded",
     previewImg: "/products/agent-ded/hero-1.png",
     icon: TerminalIcon,
-    offsetClass: "lg:mt-4",
+    offsetClass: "lg:mt-3",
   },
   {
     promptPill: "Deploy white-label SaaS with custom domain",
@@ -50,7 +50,7 @@ const MOSAIC_CARDS = [
     href: "/builder?prompt=Deploy+white-label+SaaS+with+custom+domain+and+Auto-TLS&target=white-label",
     previewImg: "/media/cinema/poster-4.webp",
     icon: ServerIcon,
-    offsetClass: "lg:-mt-4",
+    offsetClass: "lg:-mt-3",
   },
   {
     promptPill: "Ship signed Windows MSIX packages",
@@ -59,7 +59,7 @@ const MOSAIC_CARDS = [
     href: "/architecture",
     previewImg: "/products/agent-ded/hero-2.png",
     icon: LayersIcon,
-    offsetClass: "lg:mt-6",
+    offsetClass: "lg:mt-5",
   },
   {
     promptPill: "Launch localized e-commerce with UPI",
@@ -76,64 +76,64 @@ export function StaggeredPossibilitiesMosaic() {
   const { t } = useLanguage();
 
   return (
-    <section className="relative bg-[#000000] py-20 sm:py-28">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <AppleBlurReveal className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-          <div className="max-w-2xl">
-            <div className="text-xs font-semibold uppercase tracking-[0.2em] text-blue-400">
+    <section className="bg-[#F5F5F7] py-16 md:py-24">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6">
+        <AppleBlurReveal className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
+          <div className="max-w-xl">
+            <div className="text-[12px] font-semibold uppercase tracking-wider text-[#86868B]">
               {t.mosaic.eyebrow}
             </div>
-            <h2 className="mt-2 font-display text-3xl sm:text-5xl font-semibold tracking-tight text-white">
+            <h2 className="mt-1.5 font-display text-3xl sm:text-4xl font-semibold tracking-[-0.035em] text-[#1D1D1F] leading-[1.08]">
               {t.mosaic.heading}
             </h2>
-            <p className="mt-4 text-sm sm:text-base leading-relaxed text-zinc-400">
+            <p className="mt-2.5 text-[15px] leading-relaxed text-[#6E6E73]">
               {t.mosaic.subheading}
             </p>
           </div>
-          <div className="flex flex-wrap gap-3">
-            <GlassButton href="/templates" variant="frosted" size="md">
+          <div className="flex flex-wrap gap-2">
+            <GlassButton href="/templates" variant="frosted" size="sm">
               {t.mosaic.viewTemplates}
             </GlassButton>
-            <GlassButton href="/builder" variant="cobalt" size="md">
+            <GlassButton href="/builder" variant="dark" size="sm">
               <span>{t.mosaic.startBuilding}</span>
-              <ArrowRightIcon className="h-4 w-4" />
+              <ArrowRightIcon className="h-3.5 w-3.5" />
             </GlassButton>
           </div>
         </AppleBlurReveal>
 
-        <div className="mt-14 grid grid-cols-1 gap-7 md:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-11 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
           {MOSAIC_CARDS.map((card, idx) => {
             const Icon = card.icon;
             return (
-              <AppleBlurReveal key={card.title} delay={idx * 0.06} className={card.offsetClass}>
+              <AppleBlurReveal key={card.title} delay={idx * 0.04} className={card.offsetClass}>
                 <Link href={card.href} className="group block h-full">
-                  <div className="mb-3 inline-flex max-w-full items-center gap-2 rounded-full border border-blue-400/30 bg-blue-950/35 px-3.5 py-1.5 text-xs text-blue-100 backdrop-blur-xl">
-                    <Icon className="h-3.5 w-3.5 shrink-0 text-blue-400" />
+                  <div className="mb-2.5 inline-flex max-w-full items-center gap-1.5 rounded-full bg-[#FFFFFF] border border-black/[0.08] px-3 py-1 text-[12px] text-[#1D1D1F] shadow-xs">
+                    <Icon className="h-3.5 w-3.5 shrink-0 text-[#0071E3]" />
                     <span className="truncate">{card.promptPill}</span>
                   </div>
 
                   <motion.div
-                    whileHover={{ y: -4 }}
-                    transition={{ type: "spring", stiffness: 320, damping: 26 }}
-                    className="overflow-hidden rounded-[26px] border border-white/12 bg-gradient-to-b from-white/[0.05] to-black/95 p-4 transition-colors duration-300 group-hover:border-blue-400/45"
+                    whileHover={{ y: -3 }}
+                    transition={{ type: "spring", stiffness: 340, damping: 28 }}
+                    className="overflow-hidden rounded-[20px] bg-[#FFFFFF] border border-black/[0.06] p-4 transition-all duration-300 group-hover:border-black/[0.15] group-hover:shadow-[0_12px_32px_rgba(0,0,0,0.06)]"
                   >
-                    <div className="overflow-hidden rounded-2xl border border-white/10 bg-black aspect-[16/10]">
+                    <div className="overflow-hidden rounded-xl border border-black/[0.06] bg-[#F5F5F7] aspect-[16/10]">
                       <img
                         src={card.previewImg}
                         alt={card.title}
-                        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                       />
                     </div>
-                    <div className="mt-4 flex items-start justify-between gap-3 px-1 pb-1">
+                    <div className="mt-3.5 flex items-start justify-between gap-3">
                       <div>
-                        <h3 className="font-display text-lg font-semibold text-white group-hover:text-blue-200 transition-colors">
+                        <h3 className="font-display text-[15px] font-semibold text-[#1D1D1F] group-hover:text-[#0071E3] transition-colors">
                           {card.title}
                         </h3>
-                        <p className="mt-1 text-xs leading-relaxed text-zinc-400">
+                        <p className="mt-1 text-[12.5px] leading-relaxed text-[#6E6E73]">
                           {card.subtitle}
                         </p>
                       </div>
-                      <span className="glass-surface mt-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-zinc-300 group-hover:border-blue-400/50 group-hover:text-white">
+                      <span className="mt-0.5 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#F5F5F7] text-[#1D1D1F] group-hover:bg-[#0071E3] group-hover:text-white transition-colors">
                         <ArrowRightIcon className="h-3.5 w-3.5" />
                       </span>
                     </div>

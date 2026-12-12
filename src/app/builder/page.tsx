@@ -12,7 +12,7 @@ export default function BuilderPage() {
   return (
     <Suspense
       fallback={
-        <div className="min-h-screen bg-black flex items-center justify-center text-sm text-zinc-400">
+        <div className="min-h-screen bg-[#FFFFFF] flex items-center justify-center text-sm text-[#6E6E73]">
           Initializing Deducia Builder Workspace...
         </div>
       }

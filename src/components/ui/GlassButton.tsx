@@ -4,8 +4,8 @@ import React from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
 
-export type GlassButtonVariant = "cobalt" | "frosted" | "subtle";
-export type GlassButtonSize = "sm" | "md" | "lg";
+export type GlassButtonVariant = "cobalt" | "dark" | "outline" | "frosted" | "subtle";
+export type GlassButtonSize = "xs" | "sm" | "md" | "lg";
 
 interface SharedProps {
   children: React.ReactNode;
@@ -32,30 +32,28 @@ export type GlassButtonProps = ButtonModeProps | LinkModeProps;
 
 const VARIANT_CLASSES: Record<GlassButtonVariant, string> = {
   cobalt:
-    "glass-cobalt text-white hover:border-blue-300/70 hover:shadow-[0_0_34px_rgba(37,99,235,0.48),inset_0_1px_0_rgba(255,255,255,0.4)]",
+    "bg-[#0071E3] text-white border border-[#0071E3] hover:bg-[#0077ED] hover:border-[#0077ED]",
+  dark:
+    "bg-[#18181B] text-white border border-[#18181B] hover:bg-[#27272A] hover:border-[#27272A]",
+  outline:
+    "bg-transparent text-[#0071E3] border border-[#0071E3] hover:bg-[#0071E3] hover:text-white",
   frosted:
-    "glass-surface text-[#F5F5F7] hover:bg-white/10 hover:border-white/30 hover:shadow-[0_0_28px_rgba(59,130,246,0.28),inset_0_1px_0_rgba(255,255,255,0.34)]",
+    "bg-[#FFFFFF] text-[#1D1D1F] border border-black/[0.11] hover:bg-[#F5F5F7] hover:border-black/[0.18]",
   subtle:
-    "bg-white/[0.04] backdrop-blur-xl border border-white/12 text-zinc-200 hover:bg-white/[0.09] hover:text-white hover:border-white/25",
+    "bg-[#F5F5F7] text-[#1D1D1F] border border-transparent hover:bg-[#EBEBF0]",
 };
 
 const SIZE_CLASSES: Record<GlassButtonSize, string> = {
-  sm: "px-3.5 py-2 text-xs gap-1.5 rounded-full",
-  md: "px-5 py-2.5 text-sm gap-2 rounded-full",
-  lg: "px-6 py-3.5 text-sm sm:text-base gap-2.5 rounded-full",
+  xs: "h-7 px-3 text-[12px] gap-1.5 rounded-full",
+  sm: "h-9 px-4 text-[13px] gap-1.5 rounded-full",
+  md: "h-9 px-4 text-[13px] gap-2 rounded-full",
+  lg: "h-10 px-5 text-[14px] gap-2 rounded-full",
 };
 
 export function GlassButton(props: GlassButtonProps) {
   const variant = props.variant ?? "frosted";
   const size = props.size ?? "md";
-  const baseClass = `group relative inline-flex items-center justify-center font-medium tracking-tight overflow-hidden select-none transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-400/70 ${VARIANT_CLASSES[variant]} ${SIZE_CLASSES[size]} ${props.className ?? ""}`;
-
-  const sheen = (
-    <span
-      aria-hidden="true"
-      className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/20 to-transparent transition-transform duration-700 group-hover:translate-x-full"
-    />
-  );
+  const baseClass = `inline-flex items-center justify-center font-medium tracking-tight select-none transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0071E3]/40 ${VARIANT_CLASSES[variant]} ${SIZE_CLASSES[size]} ${props.className ?? ""}`;
 
   if ("href" in props && props.href !== undefined) {
     if (props.external) {
@@ -66,13 +64,11 @@ export function GlassButton(props: GlassButtonProps) {
           rel="noopener noreferrer"
           aria-label={props.ariaLabel}
           onClick={props.onClick}
-          whileHover={{ scale: 1.025, y: -1 }}
-          whileTap={{ scale: 0.975 }}
-          transition={{ type: "spring", stiffness: 420, damping: 28 }}
+          whileTap={{ scale: 0.98 }}
+          transition={{ duration: 0.15 }}
           className={baseClass}
         >
-          {sheen}
-          <span className="relative z-10 inline-flex items-center gap-2">{props.children}</span>
+          {props.children}
         </motion.a>
       );
     }
@@ -82,13 +78,11 @@ export function GlassButton(props: GlassButtonProps) {
         <motion.a
           aria-label={props.ariaLabel}
           onClick={props.onClick}
-          whileHover={{ scale: 1.025, y: -1 }}
-          whileTap={{ scale: 0.975 }}
-          transition={{ type: "spring", stiffness: 420, damping: 28 }}
+          whileTap={{ scale: 0.98 }}
+          transition={{ duration: 0.15 }}
           className={baseClass}
         >
-          {sheen}
-          <span className="relative z-10 inline-flex items-center gap-2">{props.children}</span>
+          {props.children}
         </motion.a>
       </Link>
     );
@@ -100,13 +94,11 @@ export function GlassButton(props: GlassButtonProps) {
       disabled={props.disabled}
       aria-label={props.ariaLabel}
       onClick={props.onClick}
-      whileHover={{ scale: props.disabled ? 1 : 1.025, y: props.disabled ? 0 : -1 }}
-      whileTap={{ scale: props.disabled ? 1 : 0.975 }}
-      transition={{ type: "spring", stiffness: 420, damping: 28 }}
-      className={`${baseClass} disabled:opacity-50 disabled:cursor-not-allowed`}
+      whileTap={{ scale: props.disabled ? 1 : 0.98 }}
+      transition={{ duration: 0.15 }}
+      className={`${baseClass} disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer`}
     >
-      {sheen}
-      <span className="relative z-10 inline-flex items-center gap-2">{props.children}</span>
+      {props.children}
     </motion.button>
   );
 }

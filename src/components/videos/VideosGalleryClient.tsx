@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useState } from "react";
-import { CobaltWaveField } from "@/components/visuals/CobaltWaveField";
 import { ProceduralCinemaCanvas } from "@/components/visuals/ProceduralCinemaCanvas";
 import { GlassButton } from "@/components/ui/GlassButton";
 import { ArrowRightIcon } from "@/components/icons/DeduciaIcons";
@@ -10,7 +9,7 @@ const REELS = [
   {
     id: "reel-1",
     tag: "Platform Film · 01",
-    title: "Liquid Cobalt & Sovereign Compute",
+    title: "Liquid Silicon & Sovereign Compute",
     desc: "Full-frame visual narrative introducing Deducia's native Windows and web platform.",
     videoSrc: "/media/cinema/cinema-2.mp4",
     posterSrc: "/media/cinema/poster-2.webp",
@@ -67,23 +66,22 @@ export function VideosGalleryClient() {
   const [failedMap, setFailedMap] = useState<Record<string, boolean>>({});
 
   return (
-    <div className="bg-[#000000] pb-24">
-      <section className="relative overflow-hidden border-b border-white/10 pt-20 pb-14 text-center">
-        <CobaltWaveField variant="hero" className="absolute inset-0 h-full w-full opacity-80" />
-        <div className="relative z-10 mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-          <h1 className="font-display text-4xl sm:text-6xl font-semibold tracking-[-0.04em] text-white">
+    <div className="bg-[#F5F5F7] pb-20">
+      <section className="border-b border-black/[0.08] bg-[#FFFFFF] pt-16 pb-12 text-center">
+        <div className="mx-auto max-w-3xl px-4 sm:px-6">
+          <h1 className="font-display text-4xl sm:text-5xl font-semibold tracking-[-0.04em] text-[#1D1D1F]">
             Full-Frame Showcase Cinema.
           </h1>
-          <p className="mx-auto mt-4 max-w-2xl text-base text-zinc-300">
+          <p className="mx-auto mt-3 max-w-xl text-[15px] text-[#6E6E73]">
             Edge-to-edge motion films showcasing Deducia&apos;s Windows Store ecosystem and autonomous infrastructure engine.
           </p>
         </div>
       </section>
 
-      <section className="mt-12 space-y-14">
+      <section className="mt-10 space-y-10">
         {REELS.map((reel, idx) => (
-          <div key={reel.id} className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="relative overflow-hidden rounded-[32px] border border-white/12 bg-black aspect-[16/9]">
+          <div key={reel.id} className="mx-auto max-w-6xl px-4 sm:px-6">
+            <div className="relative overflow-hidden rounded-[24px] border border-black/[0.08] bg-[#14161B] aspect-[16/9]">
               {!failedMap[reel.id] ? (
                 <video
                   src={reel.videoSrc}
@@ -101,18 +99,18 @@ export function VideosGalleryClient() {
               )}
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black via-black/30 to-transparent"
+                className="pointer-events-none absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-black/80 via-black/30 to-transparent"
               />
-              <div className="absolute inset-0 flex flex-col justify-between p-6 sm:p-10">
-                <span className="glass-surface w-fit rounded-full px-3.5 py-1 font-mono-code text-xs text-blue-200">
+              <div className="absolute inset-0 flex flex-col justify-between p-5 sm:p-8">
+                <span className="w-fit rounded-full bg-white/85 backdrop-blur-md px-3 py-1 font-mono-code text-[11px] font-medium text-[#1D1D1F]">
                   {reel.tag}
                 </span>
-                <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+                <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
                   <div className="max-w-xl">
-                    <h2 className="font-display text-2xl sm:text-4xl font-semibold text-white">
+                    <h2 className="font-display text-2xl sm:text-3xl font-semibold text-white">
                       {reel.title}
                     </h2>
-                    <p className="mt-2 text-xs sm:text-sm text-zinc-200">{reel.desc}</p>
+                    <p className="mt-1.5 text-[13px] sm:text-[14.5px] text-white/85">{reel.desc}</p>
                   </div>
                   <GlassButton href={reel.href} variant="cobalt" size="sm">
                     <span>Open Module</span>

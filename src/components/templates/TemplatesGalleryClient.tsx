@@ -3,7 +3,6 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { TargetRuntime } from "@/lib/builderEngine";
-import { CobaltWaveField } from "@/components/visuals/CobaltWaveField";
 import { GlassButton } from "@/components/ui/GlassButton";
 import { ArrowRightIcon } from "@/components/icons/DeduciaIcons";
 
@@ -23,7 +22,7 @@ const TEMPLATES: TemplateItem[] = [
     id: "saas-whitelabel",
     category: "SaaS",
     title: "Multi-Tenant White-Label SaaS Core",
-    desc: "Isolated PostgreSQL schemas, custom-domain Caddy Auto-TLS, team RBAC, and dark glass UI.",
+    desc: "Isolated PostgreSQL schemas, custom-domain Caddy Auto-TLS, team RBAC, and clean light UI.",
     target: "white-label",
     stack: ["Next.js", "PostgreSQL", "Caddy TLS"],
     preview: "/media/cinema/poster-4.webp",
@@ -89,27 +88,26 @@ export function TemplatesGalleryClient() {
   const filtered = cat === "All" ? TEMPLATES : TEMPLATES.filter((t) => t.category === cat);
 
   return (
-    <div className="bg-[#000000] pb-24">
-      <section className="relative overflow-hidden border-b border-white/10 pt-20 pb-14 text-center">
-        <CobaltWaveField variant="hero" className="absolute inset-0 h-full w-full opacity-80" />
-        <div className="relative z-10 mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-          <h1 className="font-display text-4xl sm:text-6xl font-semibold tracking-[-0.04em] text-white">
+    <div className="bg-[#F5F5F7] pb-20">
+      <section className="border-b border-black/[0.08] bg-[#FFFFFF] pt-16 pb-12 text-center">
+        <div className="mx-auto max-w-3xl px-4 sm:px-6">
+          <h1 className="font-display text-4xl sm:text-5xl font-semibold tracking-[-0.04em] text-[#1D1D1F]">
             Production Starter Templates.
           </h1>
-          <p className="mx-auto mt-4 max-w-2xl text-base text-zinc-300">
+          <p className="mx-auto mt-3 max-w-xl text-[15px] text-[#6E6E73]">
             Select any verified blueprint below to pre-load its architecture, directory tree, and build commands directly inside Deducia Builder.
           </p>
 
-          <div className="mt-8 flex flex-wrap justify-center gap-2">
+          <div className="mt-7 flex flex-wrap justify-center gap-1.5">
             {CATEGORIES.map((c) => (
               <button
                 key={c}
                 type="button"
                 onClick={() => setCat(c)}
-                className={`rounded-full px-4 py-1.5 text-xs font-medium transition-colors ${
+                className={`rounded-full px-4 py-1.5 text-[12px] font-medium transition-colors cursor-pointer ${
                   cat === c
-                    ? "glass-cobalt text-white"
-                    : "glass-surface text-zinc-300 hover:text-white"
+                    ? "bg-[#18181B] text-white"
+                    : "bg-[#F5F5F7] text-[#6E6E73] hover:bg-[#EBEBF0] hover:text-[#1D1D1F]"
                 }`}
               >
                 {c}
@@ -119,34 +117,34 @@ export function TemplatesGalleryClient() {
         </div>
       </section>
 
-      <section className="mx-auto mt-12 max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+      <section className="mx-auto mt-10 max-w-6xl px-4 sm:px-6">
+        <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
           {filtered.map((tpl) => (
             <div
               key={tpl.id}
-              className="glass-surface-strong flex h-full flex-col justify-between rounded-[28px] p-5 transition-colors hover:border-blue-400/50"
+              className="surface-white flex h-full flex-col justify-between rounded-[20px] p-5 transition-colors hover:border-black/[0.15]"
             >
               <div>
-                <div className="overflow-hidden rounded-2xl border border-white/10 bg-black aspect-[16/10]">
+                <div className="overflow-hidden rounded-xl border border-black/[0.06] bg-[#F5F5F7] aspect-[16/10]">
                   <img
                     src={tpl.preview}
                     alt={tpl.title}
                     className="h-full w-full object-cover"
                   />
                 </div>
-                <div className="mt-4 flex items-center justify-between">
-                  <span className="rounded-full border border-blue-400/35 bg-blue-600/15 px-2.5 py-0.5 font-mono-code text-[11px] text-blue-200">
+                <div className="mt-3.5 flex items-center justify-between">
+                  <span className="rounded-full bg-[#0071E3]/10 px-2.5 py-0.5 font-mono-code text-[11px] font-medium text-[#0071E3]">
                     {tpl.category}
                   </span>
-                  <span className="font-mono-code text-[11px] text-zinc-400">{tpl.target}</span>
+                  <span className="font-mono-code text-[11px] text-[#86868B]">{tpl.target}</span>
                 </div>
-                <h2 className="mt-3 font-display text-xl font-semibold text-white">{tpl.title}</h2>
-                <p className="mt-2 text-xs sm:text-sm leading-relaxed text-zinc-400">{tpl.desc}</p>
-                <div className="mt-4 flex flex-wrap gap-1.5">
+                <h2 className="mt-2.5 font-display text-lg font-semibold text-[#1D1D1F]">{tpl.title}</h2>
+                <p className="mt-1.5 text-[13px] leading-relaxed text-[#6E6E73]">{tpl.desc}</p>
+                <div className="mt-3.5 flex flex-wrap gap-1.5">
                   {tpl.stack.map((s) => (
                     <span
                       key={s}
-                      className="rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-1 text-[11px] text-zinc-300"
+                      className="rounded-full bg-[#F5F5F7] px-2.5 py-0.5 text-[11px] text-[#6E6E73]"
                     >
                       {s}
                     </span>
@@ -154,7 +152,7 @@ export function TemplatesGalleryClient() {
                 </div>
               </div>
 
-              <div className="mt-6 pt-4 border-t border-white/10">
+              <div className="mt-5 pt-3.5 border-t border-black/[0.06]">
                 <GlassButton
                   href={`/builder?prompt=${encodeURIComponent(tpl.prompt)}&target=${tpl.target}`}
                   variant="cobalt"
@@ -169,9 +167,9 @@ export function TemplatesGalleryClient() {
           ))}
         </div>
 
-        <div className="mt-10 text-center text-xs text-zinc-400">
+        <div className="mt-8 text-center text-[13px] text-[#6E6E73]">
           Need a custom enterprise blueprint?{" "}
-          <Link href="/contact" className="text-blue-300 hover:underline">
+          <Link href="/contact" className="text-[#0071E3] hover:underline">
             Contact Deducia Engineering
           </Link>
         </div>

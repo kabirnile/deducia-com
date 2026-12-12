@@ -1,6 +1,5 @@
 import React from "react";
 import Link from "next/link";
-import { CobaltWaveField } from "@/components/visuals/CobaltWaveField";
 import { AppleBlurReveal } from "@/components/motion/AppleBlurReveal";
 import { GlassButton } from "@/components/ui/GlassButton";
 import { ArrowRightIcon, CheckIcon } from "@/components/icons/DeduciaIcons";
@@ -28,25 +27,20 @@ export interface EditorialPageData {
 
 export function EditorialPageLayout({ data }: { data: EditorialPageData }) {
   return (
-    <div className="bg-[#000000] pb-24">
-      <section className="relative overflow-hidden border-b border-white/10 pt-20 pb-16">
-        <CobaltWaveField variant="hero" className="absolute inset-0 h-full w-full opacity-80" />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/40 via-transparent to-black"
-        />
-        <div className="relative z-10 mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
-          <span className="glass-surface inline-flex items-center gap-2 rounded-full px-3.5 py-1 font-mono-code text-xs uppercase tracking-wider text-blue-200">
+    <div className="bg-[#F5F5F7] pb-20">
+      <section className="border-b border-black/[0.08] bg-[#FFFFFF] pt-16 pb-14">
+        <div className="mx-auto max-w-5xl px-4 sm:px-6">
+          <span className="inline-flex items-center rounded-full bg-[#F5F5F7] px-3 py-1 font-mono-code text-[11.5px] uppercase tracking-wider text-[#0071E3]">
             {data.category}
           </span>
-          <h1 className="mt-5 font-display text-4xl sm:text-6xl font-semibold tracking-[-0.04em] text-white leading-[1.06]">
+          <h1 className="mt-4 font-display text-4xl sm:text-5xl font-semibold tracking-[-0.035em] text-[#1D1D1F] leading-[1.08]">
             {data.title}
           </h1>
-          <p className="mt-5 max-w-3xl text-base sm:text-lg leading-relaxed text-zinc-300">
+          <p className="mt-4 max-w-3xl text-[16px] leading-relaxed text-[#6E6E73]">
             {data.subtitle}
           </p>
 
-          <div className="mt-8 flex flex-wrap gap-3">
+          <div className="mt-7 flex flex-wrap gap-2.5">
             <GlassButton href={data.primaryCta.href} variant="cobalt" size="lg">
               <span>{data.primaryCta.label}</span>
               <ArrowRightIcon className="h-4 w-4" />
@@ -56,36 +50,36 @@ export function EditorialPageLayout({ data }: { data: EditorialPageData }) {
             </GlassButton>
           </div>
 
-          <div className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-3">
+          <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-3">
             {data.metrics.map((m) => (
-              <div key={m.label} className="glass-surface rounded-2xl p-5">
-                <div className="font-display text-2xl font-semibold text-blue-300">{m.value}</div>
-                <div className="mt-1 text-xs text-zinc-400">{m.label}</div>
+              <div key={m.label} className="surface-studio rounded-2xl p-5">
+                <div className="font-display text-xl font-semibold text-[#1D1D1F]">{m.value}</div>
+                <div className="mt-1 text-[12px] text-[#6E6E73]">{m.label}</div>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="mx-auto mt-16 max-w-5xl px-4 sm:px-6 lg:px-8 space-y-10">
+      <section className="mx-auto mt-10 max-w-5xl px-4 sm:px-6 space-y-6">
         {data.sections.map((sec, idx) => (
-          <AppleBlurReveal key={sec.heading} delay={idx * 0.05}>
-            <div className="glass-surface-strong rounded-[28px] p-7 sm:p-9">
+          <AppleBlurReveal key={sec.heading} delay={idx * 0.04}>
+            <div className="surface-white rounded-[22px] p-6 sm:p-8">
               {sec.eyebrow && (
-                <div className="font-mono-code text-xs uppercase tracking-wider text-blue-300">
+                <div className="font-mono-code text-[11.5px] uppercase tracking-wider text-[#0071E3]">
                   {sec.eyebrow}
                 </div>
               )}
-              <h2 className="mt-2 font-display text-2xl sm:text-3xl font-semibold text-white">
+              <h2 className="mt-1.5 font-display text-2xl font-semibold text-[#1D1D1F]">
                 {sec.heading}
               </h2>
-              <p className="mt-3 text-sm sm:text-base leading-relaxed text-zinc-300">{sec.body}</p>
+              <p className="mt-2.5 text-[14.5px] leading-relaxed text-[#6E6E73]">{sec.body}</p>
 
               {sec.bullets && sec.bullets.length > 0 && (
-                <ul className="mt-5 space-y-2.5">
+                <ul className="mt-4 space-y-2">
                   {sec.bullets.map((b) => (
-                    <li key={b} className="flex items-start gap-2.5 text-sm text-zinc-200">
-                      <CheckIcon className="mt-0.5 h-4 w-4 shrink-0 text-blue-400" />
+                    <li key={b} className="flex items-start gap-2 text-[13.5px] text-[#1D1D1F]">
+                      <CheckIcon className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#0071E3]" />
                       <span>{b}</span>
                     </li>
                   ))}
@@ -93,7 +87,7 @@ export function EditorialPageLayout({ data }: { data: EditorialPageData }) {
               )}
 
               {sec.codeBlock && (
-                <pre className="mt-5 overflow-x-auto rounded-2xl border border-white/10 bg-black/80 p-4 font-mono-code text-xs text-blue-200 leading-relaxed">
+                <pre className="mt-4 overflow-x-auto rounded-xl border border-black/[0.08] bg-[#F5F5F7] p-4 font-mono-code text-[12px] text-[#1D1D1F] leading-relaxed">
                   {sec.codeBlock}
                 </pre>
               )}
@@ -103,27 +97,27 @@ export function EditorialPageLayout({ data }: { data: EditorialPageData }) {
 
         {/* Highlights Grid */}
         <AppleBlurReveal>
-          <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
             {data.highlights.map((h) => (
-              <div key={h.title} className="glass-surface rounded-3xl p-6">
-                <h3 className="font-display text-lg font-semibold text-white">{h.title}</h3>
-                <p className="mt-2 text-xs sm:text-sm leading-relaxed text-zinc-400">{h.detail}</p>
+              <div key={h.title} className="surface-white rounded-[20px] p-5">
+                <h3 className="font-display text-[16px] font-semibold text-[#1D1D1F]">{h.title}</h3>
+                <p className="mt-1.5 text-[13px] leading-relaxed text-[#6E6E73]">{h.detail}</p>
               </div>
             ))}
           </div>
         </AppleBlurReveal>
 
         {/* Related Routes */}
-        <div className="glass-surface rounded-3xl p-6 flex flex-wrap items-center justify-between gap-4">
-          <span className="text-xs font-semibold uppercase tracking-wider text-zinc-400">
+        <div className="surface-white rounded-[20px] p-5 flex flex-wrap items-center justify-between gap-3">
+          <span className="text-[11.5px] font-semibold uppercase tracking-wider text-[#86868B]">
             Related Deducia Modules
           </span>
-          <div className="flex flex-wrap gap-2.5">
+          <div className="flex flex-wrap gap-2">
             {data.relatedLinks.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
-                className="rounded-full border border-white/12 bg-white/[0.04] px-3.5 py-1.5 text-xs font-medium text-zinc-200 hover:border-blue-400/50 hover:text-white"
+                className="rounded-full bg-[#F5F5F7] px-3 py-1.5 text-[12px] font-medium text-[#1D1D1F] hover:bg-[#EBEBF0] hover:text-[#0071E3]"
               >
                 {link.label} →
               </Link>

@@ -4,7 +4,6 @@ import React, { useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { buildBlueprintFromPrompt, TargetRuntime } from "@/lib/builderEngine";
 import { GlassButton } from "@/components/ui/GlassButton";
-import { CobaltWaveField } from "@/components/visuals/CobaltWaveField";
 import {
   ArrowUpIcon,
   CheckIcon,
@@ -65,20 +64,19 @@ export function BuilderStudioClient() {
   };
 
   return (
-    <div className="relative min-h-screen bg-[#000000] pb-20">
-      <section className="relative overflow-hidden border-b border-white/10 pt-14 pb-12">
-        <CobaltWaveField variant="hero" className="absolute inset-0 h-full w-full opacity-75" />
-        <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-[#F5F5F7] pb-20">
+      <section className="border-b border-black/[0.08] bg-[#FFFFFF] pt-12 pb-10">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
             <div>
-              <span className="glass-surface inline-flex items-center gap-2 rounded-full px-3.5 py-1 font-mono-code text-xs text-blue-200">
-                <TerminalIcon className="h-3.5 w-3.5 text-blue-400" />
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#F5F5F7] px-3 py-1 font-mono-code text-[11.5px] text-[#6E6E73]">
+                <TerminalIcon className="h-3.5 w-3.5 text-[#0071E3]" />
                 Deducia Core Engine · Autonomous Orchestration Preview
               </span>
-              <h1 className="mt-4 font-display text-3xl sm:text-5xl font-semibold tracking-tight text-white">
+              <h1 className="mt-3.5 font-display text-3xl sm:text-4xl font-semibold tracking-[-0.035em] text-[#1D1D1F]">
                 Deducia Autonomous Builder Studio
               </h1>
-              <p className="mt-2 max-w-2xl text-sm sm:text-base text-zinc-300">
+              <p className="mt-1.5 max-w-2xl text-[15px] text-[#6E6E73]">
                 Synthesize deployable web stacks, white-label tenant portals, and signed Windows 11 MSIX binaries from natural-language specifications.
               </p>
             </div>
@@ -87,27 +85,27 @@ export function BuilderStudioClient() {
                 Browse Templates
               </GlassButton>
               <GlassButton href="/enterprise" variant="cobalt" size="sm">
-                Request White-Label Engine Access
+                White-Label Access
               </GlassButton>
             </div>
           </div>
 
-          {/* Prompt Editor Bar */}
+          {/* Slim White Agent Prompt Editor Bar */}
           <form
             onSubmit={handleSynthesize}
-            className="glass-surface-strong mt-8 rounded-[26px] p-4"
+            className="mt-6 rounded-[20px] bg-[#FFFFFF] border border-black/[0.11] shadow-[0_6px_24px_rgba(0,0,0,0.05)] p-3.5"
           >
-            <div className="flex flex-col gap-3 lg:flex-row lg:items-center">
+            <div className="flex flex-col gap-2.5 lg:flex-row lg:items-center">
               <input
                 type="text"
                 value={draftPrompt}
                 onChange={(e) => setDraftPrompt(e.target.value)}
                 aria-label="Architecture prompt"
-                className="flex-1 bg-transparent px-3 py-2 text-sm sm:text-base text-white placeholder:text-zinc-500 focus:outline-none"
+                className="flex-1 bg-transparent px-2 py-1.5 text-[14px] text-[#1D1D1F] placeholder:text-[#86868B] focus:outline-none"
                 placeholder="Describe the web platform, white-label stack, or Windows app to blueprint..."
               />
 
-              <div className="flex flex-wrap items-center gap-2">
+              <div className="flex flex-wrap items-center gap-1.5">
                 {(
                   [
                     { id: "white-label", label: "White-Label Stack" },
@@ -119,10 +117,10 @@ export function BuilderStudioClient() {
                     key={opt.id}
                     type="button"
                     onClick={() => setTarget(opt.id)}
-                    className={`rounded-full px-3 py-1.5 text-xs font-medium transition-colors ${
+                    className={`rounded-full px-3 py-1 text-[12px] font-medium transition-colors cursor-pointer ${
                       target === opt.id
-                        ? "bg-blue-600/35 border border-blue-400/60 text-white"
-                        : "border border-white/12 bg-white/[0.04] text-zinc-300 hover:text-white"
+                        ? "bg-[#18181B] text-white"
+                        : "bg-[#F5F5F7] text-[#6E6E73] hover:text-[#1D1D1F]"
                     }`}
                   >
                     {opt.label}
@@ -131,15 +129,16 @@ export function BuilderStudioClient() {
 
                 <button
                   type="submit"
-                  className="glass-cobalt inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold text-white cursor-pointer"
+                  aria-label="Generate blueprint"
+                  className="inline-flex h-8 items-center gap-1 rounded-full bg-[#0071E3] px-3.5 text-[12px] font-medium text-white hover:bg-[#0077ED] cursor-pointer"
                 >
-                  <span>Generate Plan</span>
+                  <span>Generate</span>
                   <ArrowUpIcon className="h-3.5 w-3.5" />
                 </button>
               </div>
             </div>
 
-            <div className="mt-3 flex flex-wrap gap-2 border-t border-white/10 pt-3">
+            <div className="mt-2.5 flex flex-wrap gap-1.5 border-t border-black/[0.06] pt-2.5">
               {QUICK_SCENARIOS.map((s) => (
                 <button
                   key={s.label}
@@ -149,7 +148,7 @@ export function BuilderStudioClient() {
                     setActivePrompt(s.prompt);
                     setTarget(s.target);
                   }}
-                  className="rounded-full border border-white/10 bg-white/[0.03] px-3 py-1 text-[11px] text-zinc-300 hover:border-blue-400/45 hover:text-white"
+                  className="rounded-full bg-[#F5F5F7] px-3 py-1 text-[11.5px] text-[#6E6E73] hover:bg-[#EBEBF0] hover:text-[#1D1D1F] cursor-pointer"
                 >
                   {s.label}
                 </button>
@@ -160,27 +159,29 @@ export function BuilderStudioClient() {
       </section>
 
       {/* Interactive Blueprint Workspace */}
-      <section className="mx-auto mt-10 max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-          {/* Left Panel: Synthesis Summary & White-Label Controls */}
-          <div className="lg:col-span-5 space-y-6">
-            <div className="glass-surface-strong rounded-3xl p-6">
+      <section className="mx-auto mt-8 max-w-6xl px-4 sm:px-6">
+        <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
+          {/* Left Panel */}
+          <div className="lg:col-span-5 space-y-5">
+            <div className="surface-white rounded-[20px] p-6">
               <div className="flex items-center justify-between">
-                <span className="font-mono-code text-xs text-blue-300">SYNTHESIZED TARGET</span>
-                <span className="rounded-full border border-blue-400/40 bg-blue-600/20 px-2.5 py-0.5 font-mono-code text-[11px] text-blue-200">
+                <span className="font-mono-code text-[11px] font-semibold text-[#0071E3]">
+                  SYNTHESIZED TARGET
+                </span>
+                <span className="rounded-full bg-[#F5F5F7] px-2.5 py-0.5 font-mono-code text-[11px] text-[#1D1D1F]">
                   {blueprint.target}
                 </span>
               </div>
-              <h2 className="mt-3 font-display text-2xl font-semibold text-white">
+              <h2 className="mt-2.5 font-display text-xl font-semibold text-[#1D1D1F]">
                 {blueprint.title}
               </h2>
-              <p className="mt-2 text-sm leading-relaxed text-zinc-300">{blueprint.summary}</p>
+              <p className="mt-2 text-[13.5px] leading-relaxed text-[#6E6E73]">{blueprint.summary}</p>
 
-              <div className="mt-5 flex flex-wrap gap-2">
+              <div className="mt-4 flex flex-wrap gap-1.5">
                 {blueprint.stack.map((tech) => (
                   <span
                     key={tech}
-                    className="rounded-full border border-white/12 bg-white/[0.04] px-3 py-1 text-xs text-zinc-200"
+                    className="rounded-full bg-[#F5F5F7] px-2.5 py-1 text-[11.5px] font-medium text-[#1D1D1F]"
                   >
                     {tech}
                   </span>
@@ -188,25 +189,25 @@ export function BuilderStudioClient() {
               </div>
             </div>
 
-            <div className="glass-surface rounded-3xl p-6">
-              <div className="flex items-center gap-2 text-sm font-semibold text-white">
-                <LayersIcon className="h-4 w-4 text-blue-400" />
+            <div className="surface-white rounded-[20px] p-6">
+              <div className="flex items-center gap-2 text-[13.5px] font-semibold text-[#1D1D1F]">
+                <LayersIcon className="h-4 w-4 text-[#0071E3]" />
                 <span>White-Label Custom Domain &amp; TLS Preview</span>
               </div>
-              <label className="mt-3 block text-xs text-zinc-400">
+              <label className="mt-3 block text-[12px] text-[#6E6E73]">
                 Tenant Domain (Caddy Auto-TLS)
                 <input
                   type="text"
                   value={whiteLabelDomain}
                   onChange={(e) => setWhiteLabelDomain(e.target.value)}
-                  className="mt-1.5 w-full rounded-xl border border-white/15 bg-black/60 px-3.5 py-2 font-mono-code text-xs text-blue-200 focus:border-blue-400 focus:outline-none"
+                  className="mt-1.5 w-full rounded-xl border border-black/[0.1] bg-[#F5F5F7] px-3 py-2 font-mono-code text-[12px] text-[#1D1D1F] focus:border-[#0071E3] focus:bg-white focus:outline-none"
                 />
               </label>
 
-              <div className="mt-4 space-y-2 border-t border-white/10 pt-4">
+              <div className="mt-4 space-y-2 border-t border-black/[0.06] pt-4">
                 {blueprint.securityChecklist.map((check) => (
-                  <div key={check} className="flex items-start gap-2 text-xs text-zinc-300">
-                    <CheckIcon className="mt-0.5 h-3.5 w-3.5 shrink-0 text-blue-400" />
+                  <div key={check} className="flex items-start gap-2 text-[12px] text-[#6E6E73]">
+                    <CheckIcon className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#0071E3]" />
                     <span>{check}</span>
                   </div>
                 ))}
@@ -214,11 +215,11 @@ export function BuilderStudioClient() {
             </div>
           </div>
 
-          {/* Right Panel: Interactive File Tree, Architecture & CLI Execution Plan */}
+          {/* Right Panel */}
           <div className="lg:col-span-7">
-            <div className="glass-surface-strong h-full rounded-3xl p-6 flex flex-col justify-between">
+            <div className="surface-white h-full rounded-[20px] p-6 flex flex-col justify-between">
               <div>
-                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-4">
+                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-black/[0.07] pb-3.5">
                   <div className="flex gap-1.5">
                     {(
                       [
@@ -231,55 +232,55 @@ export function BuilderStudioClient() {
                         key={tab.id}
                         type="button"
                         onClick={() => setActiveTab(tab.id)}
-                        className={`rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors ${
+                        className={`rounded-full px-3.5 py-1 text-[12px] font-medium transition-colors cursor-pointer ${
                           activeTab === tab.id
-                            ? "bg-blue-600 text-white"
-                            : "bg-white/[0.05] text-zinc-300 hover:text-white"
+                            ? "bg-[#18181B] text-white"
+                            : "bg-[#F5F5F7] text-[#6E6E73] hover:text-[#1D1D1F]"
                         }`}
                       >
                         {tab.label}
                       </button>
                     ))}
                   </div>
-                  <span className="font-mono-code text-[11px] text-zinc-400">
+                  <span className="font-mono-code text-[11px] text-[#86868B]">
                     https://{whiteLabelDomain}
                   </span>
                 </div>
 
                 {activeTab === "architecture" && (
-                  <div className="mt-6 space-y-4">
+                  <div className="mt-5 space-y-4">
                     <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                      <div className="rounded-2xl border border-white/10 bg-black/60 p-4">
-                        <div className="flex items-center gap-2 text-xs font-semibold text-blue-300">
-                          <ServerIcon className="h-4 w-4" />
+                      <div className="rounded-xl border border-black/[0.06] bg-[#F5F5F7] p-4">
+                        <div className="flex items-center gap-2 text-[12.5px] font-semibold text-[#1D1D1F]">
+                          <ServerIcon className="h-4 w-4 text-[#0071E3]" />
                           <span>Execution Layer</span>
                         </div>
-                        <p className="mt-2 text-xs leading-relaxed text-zinc-300">
+                        <p className="mt-2 text-[12.5px] leading-relaxed text-[#6E6E73]">
                           {target === "windows-msix"
                             ? "Compiles native Rust/Tauri binaries paired with local Vulkan llama.cpp workers and strict MSIX capability scoping."
                             : "Provisions stateless Next.js App Router pods fronted by Cloudflare/Vercel Edge and Caddy wildcard TLS."}
                         </p>
                       </div>
-                      <div className="rounded-2xl border border-white/10 bg-black/60 p-4">
-                        <div className="flex items-center gap-2 text-xs font-semibold text-blue-300">
-                          <CodeIcon className="h-4 w-4" />
+                      <div className="rounded-xl border border-black/[0.06] bg-[#F5F5F7] p-4">
+                        <div className="flex items-center gap-2 text-[12.5px] font-semibold text-[#1D1D1F]">
+                          <CodeIcon className="h-4 w-4 text-[#0071E3]" />
                           <span>Engine Adapter Hook</span>
                         </div>
-                        <p className="mt-2 text-xs leading-relaxed text-zinc-300">
-                          Modular <code className="font-mono-code text-blue-200">src/lib/builderEngine.ts</code> contract ready for live Agent DED / Antigravity runtime streaming.
+                        <p className="mt-2 text-[12.5px] leading-relaxed text-[#6E6E73]">
+                          Modular <code className="font-mono-code text-[#0071E3]">src/lib/builderEngine.ts</code> contract ready for live Agent DED orchestration streaming.
                         </p>
                       </div>
                     </div>
 
-                    <div className="rounded-2xl border border-blue-400/25 bg-blue-950/20 p-5">
-                      <div className="font-mono-code text-xs text-blue-300">
+                    <div className="rounded-xl border border-black/[0.07] bg-[#F5F5F7] p-4">
+                      <div className="font-mono-code text-[11px] text-[#86868B]">
                         LIVE TENANT PREVIEW HEADER
                       </div>
-                      <div className="mt-3 flex items-center justify-between rounded-xl border border-white/12 bg-black/80 px-4 py-3">
-                        <span className="font-display text-sm font-semibold text-white">
+                      <div className="mt-2.5 flex items-center justify-between rounded-lg border border-black/[0.07] bg-[#FFFFFF] px-4 py-2.5">
+                        <span className="font-display text-[13.5px] font-semibold text-[#1D1D1F]">
                           {whiteLabelDomain}
                         </span>
-                        <span className="rounded-full bg-emerald-500/20 border border-emerald-400/40 px-2.5 py-0.5 font-mono-code text-[11px] text-emerald-300">
+                        <span className="rounded-full bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 font-mono-code text-[11px] text-emerald-700">
                           TLS 1.3 READY
                         </span>
                       </div>
@@ -288,30 +289,30 @@ export function BuilderStudioClient() {
                 )}
 
                 {activeTab === "files" && (
-                  <div className="mt-6 space-y-2.5">
+                  <div className="mt-5 space-y-2">
                     {blueprint.directories.map((dir) => (
                       <div
                         key={dir.path}
-                        className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 rounded-2xl border border-white/10 bg-black/60 px-4 py-3"
+                        className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 rounded-xl border border-black/[0.06] bg-[#F5F5F7] px-4 py-2.5"
                       >
-                        <code className="font-mono-code text-xs text-blue-300">{dir.path}</code>
-                        <span className="text-xs text-zinc-400">{dir.purpose}</span>
+                        <code className="font-mono-code text-[12px] text-[#0071E3]">{dir.path}</code>
+                        <span className="text-[12px] text-[#6E6E73]">{dir.purpose}</span>
                       </div>
                     ))}
                   </div>
                 )}
 
                 {activeTab === "commands" && (
-                  <div className="mt-6">
-                    <pre className="overflow-x-auto rounded-2xl border border-white/10 bg-black/80 p-5 font-mono-code text-xs text-blue-200 leading-loose">
+                  <div className="mt-5">
+                    <pre className="overflow-x-auto rounded-xl border border-black/[0.08] bg-[#F5F5F7] p-4 font-mono-code text-[12px] text-[#1D1D1F] leading-loose">
                       {blueprint.commands.join("\n")}
                     </pre>
                   </div>
                 )}
               </div>
 
-              <div className="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-5">
-                <span className="text-xs text-zinc-400">
+              <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-black/[0.06] pt-4">
+                <span className="text-[12px] text-[#86868B]">
                   Run locally inside Agent DED or deploy via Docker / Vercel.
                 </span>
                 <GlassButton href="/products/agent-ded" variant="frosted" size="sm">

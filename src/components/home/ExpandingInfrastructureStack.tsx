@@ -114,22 +114,22 @@ export function ExpandingInfrastructureStack() {
   const [activeIndex, setActiveIndex] = useState(0);
 
   return (
-    <section className="relative bg-[#000000] py-20 sm:py-28">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <AppleBlurReveal className="max-w-3xl">
-          <div className="text-xs font-semibold uppercase tracking-[0.2em] text-blue-400">
+    <section className="bg-[#FFFFFF] py-16 md:py-24">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6">
+        <AppleBlurReveal className="max-w-2xl">
+          <div className="text-[12px] font-semibold uppercase tracking-wider text-[#86868B]">
             {t.stack.eyebrow}
           </div>
-          <h2 className="mt-2 font-display text-3xl sm:text-5xl font-semibold tracking-tight text-white">
+          <h2 className="mt-1.5 font-display text-3xl sm:text-4xl font-semibold tracking-[-0.035em] text-[#1D1D1F] leading-[1.08]">
             {t.stack.heading}
           </h2>
-          <p className="mt-4 text-sm sm:text-base leading-relaxed text-zinc-400">
+          <p className="mt-2.5 text-[15px] leading-relaxed text-[#6E6E73]">
             {t.stack.subheading}
           </p>
         </AppleBlurReveal>
 
-        {/* Desktop Horizontal Expanding Deck (Exact Lovable Card-Stack Motion) */}
-        <div className="mt-12 hidden lg:flex h-[540px] w-full gap-3">
+        {/* Desktop Horizontal Expanding Deck */}
+        <div className="mt-10 hidden lg:flex h-[480px] w-full gap-2.5">
           {INFRA_CARDS.map((card, idx) => {
             const isActive = idx === activeIndex;
             const Icon = card.icon;
@@ -150,74 +150,70 @@ export function ExpandingInfrastructureStack() {
                 }}
                 aria-expanded={isActive}
                 aria-label={`${card.num} ${card.title}`}
-                className={`group relative overflow-hidden rounded-[28px] border transition-colors duration-300 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 ${
+                className={`group relative overflow-hidden rounded-[22px] border transition-colors duration-300 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0071E3] ${
                   isActive
-                    ? "border-blue-400/50 bg-[#050914] shadow-[0_24px_80px_rgba(20,71,230,0.22)]"
-                    : "border-white/12 bg-[#07090F] hover:border-blue-400/40"
+                    ? "border-black/[0.12] bg-[#16181D] shadow-[0_20px_50px_rgba(0,0,0,0.12)]"
+                    : "border-black/[0.08] bg-[#F5F5F7] hover:bg-[#EBEBF0]"
                 }`}
               >
-                {/* Background Artwork */}
-                <img
-                  src={card.bgImage}
-                  alt=""
-                  aria-hidden="true"
-                  className={`absolute inset-0 h-full w-full object-cover transition-all duration-700 ${
-                    isActive ? "opacity-45 scale-100" : "opacity-20 scale-110 group-hover:opacity-35"
-                  }`}
-                />
-                <div
-                  aria-hidden="true"
-                  className={`absolute inset-0 transition-opacity duration-500 ${
-                    isActive
-                      ? "bg-gradient-to-t from-black via-black/70 to-black/35"
-                      : "bg-gradient-to-t from-black via-black/80 to-black/65"
-                  }`}
-                />
+                {isActive && (
+                  <>
+                    <img
+                      src={card.bgImage}
+                      alt=""
+                      aria-hidden="true"
+                      className="absolute inset-0 h-full w-full object-cover opacity-50"
+                    />
+                    <div
+                      aria-hidden="true"
+                      className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/55 to-black/30"
+                    />
+                  </>
+                )}
 
-                {/* Active Expanded Content */}
                 <AnimatePresence mode="wait">
                   {isActive ? (
                     <motion.div
                       key="expanded"
-                      initial={{ opacity: 0, filter: "blur(6px)" }}
-                      animate={{ opacity: 1, filter: "blur(0px)" }}
+                      initial={{ opacity: 0 }}
+                      animate={{ opacity: 1 }}
                       exit={{ opacity: 0 }}
-                      transition={{ duration: 0.32 }}
-                      className="relative z-10 flex h-full flex-col justify-between p-8"
+                      transition={{ duration: 0.25 }}
+                      className="relative z-10 flex h-full flex-col justify-between p-7"
                     >
                       <div className="flex items-center justify-between">
-                        <span className="glass-cobalt inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 font-mono-code text-xs text-blue-100">
-                          <Icon className="h-3.5 w-3.5" />
+                        <span className="inline-flex items-center gap-1.5 rounded-full bg-white/90 px-3 py-1 font-mono-code text-[11px] font-medium text-[#1D1D1F]">
+                          <Icon className="h-3.5 w-3.5 text-[#0071E3]" />
                           <span>LAYER {card.num}</span>
                         </span>
-                        <span className="font-mono-code text-xs text-zinc-400">
-                          Click another strip to switch →
+                        <span className="font-mono-code text-[11px] text-white/75">
+                          Select strip to inspect →
                         </span>
                       </div>
 
-                      <div className="max-w-2xl">
-                        <h3 className="font-display text-3xl xl:text-4xl font-semibold tracking-tight text-white">
+                      <div className="max-w-xl">
+                        <h3 className="font-display text-2xl xl:text-3xl font-semibold tracking-tight text-white">
                           {card.title}
                         </h3>
-                        <p className="mt-4 text-sm sm:text-base leading-relaxed text-zinc-200">
+                        <p className="mt-3 text-[14px] leading-relaxed text-white/85">
                           {card.description}
                         </p>
 
-                        <div className="mt-7 grid grid-cols-3 gap-4 border-t border-white/15 pt-5">
+                        <div className="mt-6 grid grid-cols-3 gap-4 border-t border-white/15 pt-4">
                           {card.metrics.map((m) => (
                             <div key={m.value}>
-                              <div className="font-display text-lg font-semibold text-blue-300">
+                              <div className="font-display text-[15px] font-semibold text-white">
                                 {m.value}
                               </div>
-                              <div className="mt-0.5 text-xs text-zinc-400">{m.label}</div>
+                              <div className="mt-0.5 text-[11.5px] text-white/70">{m.label}</div>
                             </div>
                           ))}
                         </div>
 
-                        <div className="mt-6">
-                          <GlassButton href={card.href} variant="frosted" size="md">
+                        <div className="mt-5">
+                          <GlassButton href={card.href} variant="cobalt" size="sm">
                             <span>{card.ctaLabel}</span>
-                            <ArrowRightIcon className="h-4 w-4" />
+                            <ArrowRightIcon className="h-3.5 w-3.5" />
                           </GlassButton>
                         </div>
                       </div>
@@ -228,18 +224,18 @@ export function ExpandingInfrastructureStack() {
                       initial={{ opacity: 0 }}
                       animate={{ opacity: 1 }}
                       exit={{ opacity: 0 }}
-                      className="relative z-10 flex h-full flex-col items-center justify-between py-6 px-3"
+                      className="relative z-10 flex h-full flex-col items-center justify-between py-5 px-2.5"
                     >
-                      <div className="flex flex-col items-center gap-2">
-                        <span className="glass-surface inline-flex h-10 w-10 items-center justify-center rounded-xl text-blue-300 group-hover:border-blue-400/50">
-                          <Icon className="h-4 w-4" />
+                      <div className="flex flex-col items-center gap-1.5">
+                        <span className="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-white border border-black/[0.08] text-[#1D1D1F]">
+                          <Icon className="h-4 w-4 text-[#0071E3]" />
                         </span>
-                        <span className="font-mono-code text-[11px] text-zinc-400">{card.num}</span>
+                        <span className="font-mono-code text-[11px] text-[#86868B]">{card.num}</span>
                       </div>
 
-                      <div className="flex h-52 items-end justify-center pb-2">
+                      <div className="flex h-48 items-end justify-center pb-1">
                         <span
-                          className="whitespace-nowrap font-display text-sm font-semibold tracking-tight text-zinc-200 group-hover:text-white"
+                          className="whitespace-nowrap font-display text-[13px] font-semibold tracking-tight text-[#1D1D1F]"
                           style={{ writingMode: "vertical-rl", transform: "rotate(180deg)" }}
                         >
                           {card.shortLabel}
@@ -253,35 +249,31 @@ export function ExpandingInfrastructureStack() {
           })}
         </div>
 
-        {/* Mobile / Tablet Vertical Expanding Glass Accordion */}
-        <div className="mt-10 flex lg:hidden flex-col gap-3">
+        {/* Mobile Vertical Expanding Light Accordion */}
+        <div className="mt-8 flex lg:hidden flex-col gap-2.5">
           {INFRA_CARDS.map((card, idx) => {
             const isActive = idx === activeIndex;
             const Icon = card.icon;
             return (
               <div
                 key={card.num}
-                className={`overflow-hidden rounded-2xl border transition-colors ${
-                  isActive
-                    ? "border-blue-400/50 bg-[#060A16]"
-                    : "border-white/12 bg-white/[0.03]"
-                }`}
+                className="overflow-hidden rounded-[20px] border border-black/[0.08] bg-[#F5F5F7]"
               >
                 <button
                   type="button"
                   onClick={() => setActiveIndex(idx)}
                   aria-expanded={isActive}
-                  className="flex w-full items-center justify-between gap-3 px-4 py-4 text-left"
+                  className="flex w-full items-center justify-between gap-3 px-4 py-3.5 text-left"
                 >
                   <div className="flex items-center gap-3 min-w-0">
-                    <span className="glass-surface inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-blue-300">
+                    <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-white border border-black/[0.08] text-[#0071E3]">
                       <Icon className="h-4 w-4" />
                     </span>
                     <div className="min-w-0">
-                      <div className="font-mono-code text-[11px] text-blue-300">
+                      <div className="font-mono-code text-[10.5px] text-[#86868B]">
                         LAYER {card.num}
                       </div>
-                      <div className="font-display text-base font-semibold text-white truncate">
+                      <div className="font-display text-[15px] font-semibold text-[#1D1D1F] truncate">
                         {card.title}
                       </div>
                     </div>
@@ -294,23 +286,23 @@ export function ExpandingInfrastructureStack() {
                       initial={{ height: 0, opacity: 0 }}
                       animate={{ height: "auto", opacity: 1 }}
                       exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.28 }}
-                      className="overflow-hidden border-t border-white/10"
+                      transition={{ duration: 0.25 }}
+                      className="overflow-hidden border-t border-black/[0.07] bg-white"
                     >
-                      <div className="p-4 space-y-4">
-                        <div className="overflow-hidden rounded-xl border border-white/10 aspect-[16/9]">
+                      <div className="p-4 space-y-3.5">
+                        <div className="overflow-hidden rounded-xl border border-black/[0.08] aspect-[16/9]">
                           <img
                             src={card.bgImage}
                             alt={card.title}
                             className="h-full w-full object-cover"
                           />
                         </div>
-                        <p className="text-sm leading-relaxed text-zinc-300">{card.description}</p>
-                        <div className="grid grid-cols-3 gap-2 border-t border-white/10 pt-3">
+                        <p className="text-[13.5px] leading-relaxed text-[#6E6E73]">{card.description}</p>
+                        <div className="grid grid-cols-3 gap-2 border-t border-black/[0.06] pt-3">
                           {card.metrics.map((m) => (
                             <div key={m.value}>
-                              <div className="text-xs font-semibold text-blue-300">{m.value}</div>
-                              <div className="text-[11px] text-zinc-400">{m.label}</div>
+                              <div className="text-[12px] font-semibold text-[#1D1D1F]">{m.value}</div>
+                              <div className="text-[11px] text-[#6E6E73]">{m.label}</div>
                             </div>
                           ))}
                         </div>

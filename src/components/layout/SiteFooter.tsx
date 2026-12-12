@@ -6,7 +6,6 @@ import { AnimatePresence, motion } from "framer-motion";
 import { COMPANY_INFO } from "@/config/products";
 import { useLanguage } from "@/i18n/LanguageProvider";
 import { SUPPORTED_LOCALES } from "@/i18n/dictionaries";
-import { CobaltWaveField } from "@/components/visuals/CobaltWaveField";
 import {
   CheckIcon,
   ChevronDownIcon,
@@ -90,43 +89,35 @@ export function SiteFooter() {
   ];
 
   return (
-    <footer className="relative overflow-hidden border-t border-white/10 bg-[#000000] pt-16 pb-10">
-      {/* Animated Cobalt Footer Wave */}
-      <CobaltWaveField
-        variant="footer"
-        className="absolute inset-x-0 bottom-0 h-[340px] w-full opacity-95"
-      />
-
-      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Top Row: Brand + 5 Columns */}
-        <div className="grid grid-cols-2 gap-10 md:grid-cols-6 lg:gap-8">
+    <footer className="border-t border-black/[0.08] bg-[#F5F5F7] pt-14 pb-9">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6">
+        {/* Top Row: Compact Deducia Mark + 5 Clean Columns */}
+        <div className="grid grid-cols-2 gap-8 md:grid-cols-6">
           <div className="col-span-2 md:col-span-1">
-            <Link href="/" className="inline-flex items-center gap-2.5">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/15 bg-white/[0.04] p-1.5">
-                <img
-                  src="/brand/deducia-logo.png"
-                  alt="Deducia Inc."
-                  className="h-full w-full object-contain"
-                />
-              </div>
-              <span className="font-display text-lg font-semibold tracking-tight text-white">
+            <Link href="/" className="inline-flex items-center gap-2">
+              <img
+                src="/brand/deducia-logo.png"
+                alt="Deducia Inc."
+                className="h-5 w-5 object-contain"
+              />
+              <span className="font-display text-[15px] font-semibold tracking-tight text-[#1D1D1F]">
                 Deducia
               </span>
             </Link>
-            <p className="mt-4 max-w-[220px] text-xs leading-relaxed text-zinc-400">
+            <p className="mt-3 max-w-[200px] text-[12px] leading-relaxed text-[#6E6E73]">
               Native Windows AI software, desktop media tools, and sovereign white-label platform infrastructure.
             </p>
-            <p className="mt-3 font-mono-code text-[11px] text-blue-300/80">
+            <p className="mt-2.5 font-mono-code text-[11px] text-[#86868B]">
               {COMPANY_INFO.locations}
             </p>
           </div>
 
           {columns.map((col) => (
             <div key={col.title} className="col-span-1">
-              <h3 className="text-xs font-semibold uppercase tracking-wider text-zinc-200">
+              <h3 className="text-[12px] font-semibold text-[#1D1D1F]">
                 {col.title}
               </h3>
-              <ul className="mt-4 space-y-2.5">
+              <ul className="mt-3 space-y-2">
                 {col.links.map((item) => (
                   <li key={item.href + item.label}>
                     {"external" in item && item.external ? (
@@ -134,14 +125,14 @@ export function SiteFooter() {
                         href={item.href}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-sm text-zinc-400 transition-colors hover:text-blue-300"
+                        className="text-[12.5px] text-[#6E6E73] transition-colors hover:text-[#1D1D1F]"
                       >
                         {item.label}
                       </a>
                     ) : (
                       <Link
                         href={item.href}
-                        className="text-sm text-zinc-400 transition-colors hover:text-white"
+                        className="text-[12.5px] text-[#6E6E73] transition-colors hover:text-[#1D1D1F]"
                       >
                         {item.label}
                       </Link>
@@ -154,21 +145,21 @@ export function SiteFooter() {
         </div>
 
         {/* Bottom Utility Bar */}
-        <div className="mt-14 flex flex-col gap-5 border-t border-white/10 pt-8 md:flex-row md:items-center md:justify-between">
-          {/* Left: Interactive 10-Language Glassmorphic Picker */}
+        <div className="mt-12 flex flex-col gap-4 border-t border-black/[0.08] pt-6 md:flex-row md:items-center md:justify-between">
+          {/* Left: Clean White 10-Language Selector Pill */}
           <div ref={pickerRef} className="relative inline-block">
             <button
               type="button"
               onClick={() => setLangOpen(!langOpen)}
               aria-expanded={langOpen}
               aria-label="Select interface language"
-              className="glass-surface inline-flex items-center gap-2 rounded-full px-3.5 py-2 text-xs font-medium text-zinc-100 hover:border-blue-400/50"
+              className="inline-flex h-8 items-center gap-1.5 rounded-full bg-[#FFFFFF] border border-black/[0.10] px-3 text-[12px] font-medium text-[#1D1D1F] shadow-xs hover:border-black/[0.2] cursor-pointer"
             >
-              <GlobeIcon className="h-3.5 w-3.5 text-blue-400" />
+              <GlobeIcon className="h-3.5 w-3.5 text-[#0071E3]" />
               <span>{meta.label}</span>
-              <span className="text-zinc-400">· {meta.nativeName}</span>
+              <span className="text-[#6E6E73]">· {meta.nativeName}</span>
               <ChevronDownIcon
-                className={`h-3.5 w-3.5 text-zinc-400 transition-transform ${
+                className={`h-3.5 w-3.5 text-[#86868B] transition-transform ${
                   langOpen ? "rotate-180" : ""
                 }`}
               />
@@ -177,11 +168,11 @@ export function SiteFooter() {
             <AnimatePresence>
               {langOpen && (
                 <motion.div
-                  initial={{ opacity: 0, y: 8, scale: 0.96 }}
+                  initial={{ opacity: 0, y: 6, scale: 0.98 }}
                   animate={{ opacity: 1, y: 0, scale: 1 }}
-                  exit={{ opacity: 0, y: 8, scale: 0.96 }}
-                  transition={{ duration: 0.18 }}
-                  className="glass-surface-strong absolute bottom-12 left-0 z-50 w-64 rounded-2xl p-2"
+                  exit={{ opacity: 0, y: 6, scale: 0.98 }}
+                  transition={{ duration: 0.16 }}
+                  className="absolute bottom-10 left-0 z-50 w-60 rounded-2xl bg-[#FFFFFF] border border-black/[0.09] shadow-[0_16px_40px_rgba(0,0,0,0.12)] p-1.5"
                 >
                   <div className="grid grid-cols-1 gap-0.5 max-h-72 overflow-y-auto">
                     {SUPPORTED_LOCALES.map((loc) => (
@@ -192,19 +183,19 @@ export function SiteFooter() {
                           setLocale(loc.code);
                           setLangOpen(false);
                         }}
-                        className={`flex items-center justify-between rounded-xl px-3 py-2 text-xs transition-colors ${
+                        className={`flex items-center justify-between rounded-xl px-3 py-1.5 text-[12px] transition-colors cursor-pointer ${
                           locale === loc.code
-                            ? "bg-blue-600/25 text-white border border-blue-400/40"
-                            : "text-zinc-300 hover:bg-white/[0.06] hover:text-white"
+                            ? "bg-[#F5F5F7] font-medium text-[#1D1D1F]"
+                            : "text-[#6E6E73] hover:bg-[#F5F5F7]/70 hover:text-[#1D1D1F]"
                         }`}
                       >
                         <span className="flex items-center gap-2">
-                          <span className="font-mono-code text-[11px] text-blue-300 w-6 text-left">
+                          <span className="font-mono-code text-[11px] text-[#0071E3] w-6 text-left">
                             {loc.label}
                           </span>
                           <span>{loc.nativeName}</span>
                         </span>
-                        {locale === loc.code && <CheckIcon className="h-3.5 w-3.5 text-blue-300" />}
+                        {locale === loc.code && <CheckIcon className="h-3.5 w-3.5 text-[#0071E3]" />}
                       </button>
                     ))}
                   </div>
@@ -214,41 +205,41 @@ export function SiteFooter() {
           </div>
 
           {/* Center Legal Links */}
-          <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-zinc-400">
-            <Link href="/privacy" className="hover:text-white transition-colors">
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-[12px] text-[#6E6E73]">
+            <Link href="/privacy" className="hover:text-[#1D1D1F] transition-colors">
               {t.footer.privacy}
             </Link>
-            <Link href="/terms" className="hover:text-white transition-colors">
+            <Link href="/terms" className="hover:text-[#1D1D1F] transition-colors">
               {t.footer.terms}
             </Link>
-            <Link href="/cookies" className="hover:text-white transition-colors">
+            <Link href="/cookies" className="hover:text-[#1D1D1F] transition-colors">
               {t.footer.cookies}
             </Link>
-            <Link href="/security" className="hover:text-white transition-colors">
+            <Link href="/security" className="hover:text-[#1D1D1F] transition-colors">
               {t.footer.security}
             </Link>
-            <span className="text-zinc-500">{t.footer.copyright}</span>
+            <span className="text-[#86868B]">{t.footer.copyright}</span>
           </div>
 
           {/* Right Verified Social & Store Links */}
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1.5">
             <a
               href={COMPANY_INFO.github}
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Deducia GitHub"
-              className="glass-surface inline-flex h-9 w-9 items-center justify-center rounded-full text-zinc-300 transition-colors hover:border-blue-400/50 hover:text-white"
+              className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#FFFFFF] border border-black/[0.08] text-[#6E6E73] transition-colors hover:border-black/[0.2] hover:text-[#1D1D1F]"
             >
-              <GitHubIcon className="h-4 w-4" />
+              <GitHubIcon className="h-3.5 w-3.5" />
             </a>
             <a
               href={COMPANY_INFO.linkedin}
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Kabir Hussain LinkedIn"
-              className="glass-surface inline-flex h-9 w-9 items-center justify-center rounded-full text-zinc-300 transition-colors hover:border-blue-400/50 hover:text-white"
+              className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#FFFFFF] border border-black/[0.08] text-[#6E6E73] transition-colors hover:border-black/[0.2] hover:text-[#1D1D1F]"
             >
-              <LinkedInIcon className="h-4 w-4" />
+              <LinkedInIcon className="h-3.5 w-3.5" />
             </a>
             <a
               href="https://apps.microsoft.com/detail/9mvzzmk8xm7m"
@@ -256,9 +247,10 @@ export function SiteFooter() {
               rel="noopener noreferrer"
               title="Deducia AI on Microsoft Store"
               aria-label="Deducia AI on Microsoft Store"
-              className="glass-surface inline-flex h-9 w-9 items-center justify-center rounded-full text-zinc-300 transition-colors hover:border-blue-400/50 hover:text-blue-300"
+              className="inline-flex h-8 items-center gap-1 rounded-full bg-[#FFFFFF] border border-black/[0.08] px-2.5 text-[11px] font-medium text-[#6E6E73] transition-colors hover:border-[#0071E3] hover:text-[#0071E3]"
             >
-              <WindowsStoreIcon className="h-3.5 w-3.5" />
+              <WindowsStoreIcon className="h-3 w-3" />
+              <span>Deducia AI</span>
             </a>
             <a
               href="https://apps.microsoft.com/detail/9p8v09h9g2sj"
@@ -266,7 +258,7 @@ export function SiteFooter() {
               rel="noopener noreferrer"
               title="DED Studio on Microsoft Store"
               aria-label="DED Studio on Microsoft Store"
-              className="glass-surface inline-flex h-9 items-center gap-1.5 rounded-full px-3 text-[11px] font-medium text-zinc-300 transition-colors hover:border-blue-400/50 hover:text-blue-300"
+              className="inline-flex h-8 items-center gap-1 rounded-full bg-[#FFFFFF] border border-black/[0.08] px-2.5 text-[11px] font-medium text-[#6E6E73] transition-colors hover:border-[#0071E3] hover:text-[#0071E3]"
             >
               <WindowsStoreIcon className="h-3 w-3" />
               <span>DED Studio</span>
@@ -274,9 +266,9 @@ export function SiteFooter() {
             <a
               href={`mailto:${COMPANY_INFO.email}`}
               aria-label="Email Deducia Inc."
-              className="glass-surface inline-flex h-9 w-9 items-center justify-center rounded-full text-zinc-300 transition-colors hover:border-blue-400/50 hover:text-white"
+              className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#FFFFFF] border border-black/[0.08] text-[#6E6E73] transition-colors hover:border-black/[0.2] hover:text-[#1D1D1F]"
             >
-              <MailIcon className="h-4 w-4" />
+              <MailIcon className="h-3.5 w-3.5" />
             </a>
           </div>
         </div>

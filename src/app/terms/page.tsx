@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import React from "react";
 import Link from "next/link";
 import { COMPANY_INFO } from "@/config/products";
-import { CobaltWaveField } from "@/components/visuals/CobaltWaveField";
 
 export const metadata: Metadata = {
   title: "Terms of Service & Software EULA",
@@ -12,20 +11,19 @@ export const metadata: Metadata = {
 
 export default function TermsPage() {
   return (
-    <div className="bg-[#000000] pb-24">
-      <section className="relative overflow-hidden border-b border-white/10 pt-16 pb-14">
-        <CobaltWaveField variant="hero" className="absolute inset-0 h-full w-full opacity-75" />
-        <div className="relative z-10 mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-          <h1 className="font-display text-4xl sm:text-5xl font-semibold tracking-tight text-white">
+    <div className="bg-[#F5F5F7] pb-20">
+      <section className="border-b border-black/[0.08] bg-[#FFFFFF] pt-14 pb-12">
+        <div className="mx-auto max-w-4xl px-4 sm:px-6">
+          <h1 className="font-display text-4xl sm:text-5xl font-semibold tracking-[-0.035em] text-[#1D1D1F]">
             Terms of Service &amp; Software EULA
           </h1>
-          <p className="mt-3 text-sm sm:text-base text-zinc-300">
-            Effective Date: December 2026 · Governing <code className="font-mono-code text-blue-300">deducia.com</code>, Deducia AI, DED Studio, Agent DED, and Deducia Builder.
+          <p className="mt-3 text-[15px] text-[#6E6E73]">
+            Effective Date: December 2026 · Governing <code className="font-mono-code text-[#0071E3]">deducia.com</code>, Deducia AI, DED Studio, Agent DED, and Deducia Builder.
           </p>
         </div>
       </section>
 
-      <div className="mx-auto mt-12 max-w-4xl px-4 sm:px-6 lg:px-8 space-y-6">
+      <div className="mx-auto mt-10 max-w-4xl px-4 sm:px-6 space-y-4">
         {[
           {
             title: "1. Acceptance of Terms",
@@ -52,19 +50,19 @@ export default function TermsPage() {
             body: `These Terms are administered by ${COMPANY_INFO.legalName} (${COMPANY_INFO.locations}). For licensing or enterprise agreements, reach ${COMPANY_INFO.email}.`,
           },
         ].map((sec) => (
-          <section key={sec.title} className="glass-surface rounded-3xl p-7">
-            <h2 className="font-display text-xl font-semibold text-white">{sec.title}</h2>
-            <p className="mt-3 text-sm leading-relaxed text-zinc-300">{sec.body}</p>
+          <section key={sec.title} className="surface-white rounded-[20px] p-6 sm:p-7">
+            <h2 className="font-display text-lg font-semibold text-[#1D1D1F]">{sec.title}</h2>
+            <p className="mt-2 text-[14px] leading-relaxed text-[#6E6E73]">{sec.body}</p>
           </section>
         ))}
 
-        <div className="glass-surface rounded-3xl p-6 text-xs text-zinc-400 flex flex-wrap items-center justify-between gap-3">
+        <div className="surface-white rounded-[20px] p-5 text-[12.5px] text-[#6E6E73] flex flex-wrap items-center justify-between gap-3">
           <span>See also our Microsoft Store compliance disclosures:</span>
           <div className="flex gap-4">
-            <Link href="/privacy" className="text-blue-300 hover:underline">
+            <Link href="/privacy" className="text-[#0071E3] hover:underline">
               Unified Privacy Policy
             </Link>
-            <Link href="/security" className="text-blue-300 hover:underline">
+            <Link href="/security" className="text-[#0071E3] hover:underline">
               Security &amp; Trust
             </Link>
           </div>
